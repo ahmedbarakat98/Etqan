@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import {
+  BackSide,
   BufferGeometry,
   CircleGeometry,
   Group,
@@ -14,7 +15,6 @@ import {
   PerspectiveCamera,
   QuadraticBezierCurve3,
   Scene,
-  SphereGeometry,
   Vector3,
   WebGLRenderer,
 } from "three";
@@ -70,13 +70,6 @@ export default function HeroGlobe() {
     globe.rotation.x = 0.45;
     scene.add(globe);
 
-    globe.add(
-      new Mesh(
-        new SphereGeometry(0.99, 48, 48),
-        new MeshBasicMaterial({ color: "#071a2b" }),
-      ),
-    );
-
     const dots = new InstancedMesh(
       new CircleGeometry(0.0085, 6),
       new MeshBasicMaterial({ color: "#1694cc" }),
@@ -89,6 +82,14 @@ export default function HeroGlobe() {
       dots.setMatrixAt(i, dot.matrix);
     });
     globe.add(dots);
+    // Hollow globe: the far side's dots face away from the camera, so draw their backs, dimmer.
+    const farDots = new InstancedMesh(
+      dots.geometry,
+      new MeshBasicMaterial({ color: "#1694cc", side: BackSide, transparent: true, opacity: 0.25 }),
+      landDots.length,
+    );
+    farDots.instanceMatrix = dots.instanceMatrix;
+    globe.add(farDots);
 
     const highlight = new MeshBasicMaterial({ color: "#ffffff" });
     const markerGeometry = new CircleGeometry(0.02, 24);

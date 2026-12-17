@@ -531,63 +531,6 @@
   to { transform: scale(3); opacity: 0; }
 }
 
-/* Clients and partners: logos on a spinning sphere. */
-.sphere-scene {
-  --r: 190px;
-  --tile: 64px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: calc(var(--r) * 2 + 120px);
-  perspective: 1100px;
-}
-.sphere-body {
-  position: absolute;
-  width: calc(var(--r) * 2 - 20px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 30%, rgb(56 189 248 / 0.28), transparent 55%),
-    radial-gradient(circle at 50% 50%, #0b1a2e 55%, #050b16 75%);
-  box-shadow:
-    inset -20px -30px 60px rgb(0 0 0 / 0.6),
-    0 0 80px -10px rgb(22 148 204 / 0.45);
-}
-.sphere {
-  position: relative;
-  width: var(--tile);
-  height: var(--tile);
-  transform-style: preserve-3d;
-  animation: sphere-spin 36s linear infinite;
-}
-.sphere-scene:hover .sphere {
-  animation-play-state: paused;
-}
-.sphere-tile {
-  position: absolute;
-  inset: 0;
-  padding: 8px;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 4px 18px rgb(0 0 0 / 0.35);
-  backface-visibility: hidden;
-}
-@keyframes sphere-spin {
-  from { transform: rotateX(-14deg) rotateY(0deg); }
-  to { transform: rotateX(-14deg) rotateY(360deg); }
-}
-@media (max-width: 767px) {
-  .sphere-scene {
-    --r: 125px;
-    --tile: 42px;
-  }
-  .sphere-tile {
-    padding: 5px;
-    border-radius: 10px;
-  }
-}
-
 /* Mobile menu: drops open inside the navbar card. Unlayered CSS beats md:hidden, so only show it on small screens. */
 .menu-toggle,
 .mobile-menu {
@@ -677,8 +620,7 @@
   .mobile-menu-cta {
     transition: none;
   }
-  .map-pin::after,
-  .sphere {
+  .map-pin::after {
     animation: none;
   }
 }

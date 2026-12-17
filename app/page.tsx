@@ -1,5 +1,4 @@
 "use client";
-import logo from "../public/maps.png";
 import {
   Map,
   MapControls,
@@ -10,7 +9,7 @@ import {
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import Snowfall from "react-snowfall";
-import LogoSphere from "@/components/LogoSphere";
+import DomeGallery from "@/components/DomeGallery";
 import { PROJECTS } from "@/lib/projects";
 import { accent } from "@/lib/accents";
 import dynamic from "next/dynamic";
@@ -18,6 +17,7 @@ import ServicesSection from "@/components/services-section";
 
 // Loaded on its own so three.js never delays the headline.
 const HeroGlobe = dynamic(() => import("@/components/HeroGlobe"), { ssr: false });
+const TerrainModel = dynamic(() => import("@/components/TerrainModel"), { ssr: false });
 
 export default function Home() {
   return (
@@ -46,12 +46,12 @@ export default function Home() {
         ></Snowfall> */}
 
       {/* how we are */}
-      <Reveal>
+      <Reveal className="w-full">
         <div className="w-full bg-black relative flex md:flex-row flex-col items-center justify-center py-10 px-4 ">
-          <div className="w-full md:w-1/4 ">
-            <Image src={logo} alt="Logo" className="w-full mx-auto mb-4" />
+          <div className="h-[300px] w-full md:h-[360px] md:w-1/3">
+            <TerrainModel />
           </div>
-          <div className="md:w-3/4 w-full flex flex-col p-12 ">
+          <div className="md:w-2/3 w-full flex flex-col p-6 md:p-12">
             <h2 className="mb-3 font-bold text-2xl text-[#1694CC]">
               Etqan for Geoinformatics Systems and Solutions
             </h2>
@@ -167,7 +167,18 @@ export default function Home() {
           <p className="text-center text-2xl text-amber-50 px-10">
             Trusted by leading organizations:
           </p>
-          <LogoSphere />
+
+          {/* our partners  */}
+          <div style={{ width: "95vw", height: "100vh" }}>
+            <DomeGallery
+              fit={0.9}
+              minRadius={600}
+              maxVerticalRotationDeg={12}
+              segments={34}
+              dragDampening={1.2}
+              grayscale
+            />
+          </div>
         </div>
       </Reveal>
     </div>

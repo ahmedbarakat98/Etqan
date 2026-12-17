@@ -11,7 +11,7 @@ const ITEMS: FocusRailItem[] = [
       "Master the core technologies behind spatial intelligence and geoinformatics.",
     meta: "Interactive maps • Spatial analysis reports • GIS-based decision systems",
     imageSrc:
-      "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=75&w=800&auto=format&fit=crop",
     href: "#GIS",
   },
   {
@@ -21,7 +21,7 @@ const ITEMS: FocusRailItem[] = [
       "Learn modern digital construction and infrastructure modeling techniques.",
     meta: "3D BIM models • Construction simulations • Infrastructure planning outputs",
     imageSrc:
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=75&w=800&auto=format&fit=crop",
     href: "#BIM",
   },
   {
@@ -31,7 +31,7 @@ const ITEMS: FocusRailItem[] = [
       "Explore the future of smart cities and connected infrastructure systems.",
     meta: "Digital twin models • Smart dashboards • Asset management systems",
     imageSrc:
-      "https://images.unsplash.com/photo-1514565131-fce0801e5785?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1514565131-fce0801e5785?q=75&w=800&auto=format&fit=crop",
     href: "#smart-infra",
   },
   {
@@ -41,7 +41,7 @@ const ITEMS: FocusRailItem[] = [
       "Specialized training in network planning and spatial telecom systems.",
     meta: "Network maps • Infrastructure planning models • GIS-based telecom systems",
     imageSrc:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?q=75&w=800&auto=format&fit=crop",
     href: "#telecom",
   },
   {
@@ -51,7 +51,7 @@ const ITEMS: FocusRailItem[] = [
       "Develop automation and AI-driven solutions for engineering workflows.",
     meta: "Automation scripts • Engineering tools • AI-based decision systems",
     imageSrc:
-      "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=75&w=800&auto=format&fit=crop",
     href: "#automation-ai",
   },
   {
@@ -61,7 +61,7 @@ const ITEMS: FocusRailItem[] = [
       "For architects moving toward digital and computational design.",
     meta: "3D architectural models • Design studies • Visualization renders",
     imageSrc:
-      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=75&w=800&auto=format&fit=crop",
     href: "#architecture",
   },
   {
@@ -71,7 +71,7 @@ const ITEMS: FocusRailItem[] = [
       "All students complete real-world projects that simulate industry challenges.",
     meta: "Professional portfolio • Real engineering systems • Industry-ready skills",
     imageSrc:
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=75&w=800&auto=format&fit=crop",
     href: "#projects",
   },
 ];

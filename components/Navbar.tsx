@@ -61,7 +61,7 @@ const Navbar: React.FC = () => {
       <div className="bg-black border-blue-500/20 border-2 rounded-2xl shadow-2xl overflow-hidden">
         <div className="flex items-center justify-between px-8 py-5 border-b border-sky-500/10">
           {/* Logo */}
-          <div className="flex items-center gap-3">
+          <Link href="/" aria-label="Etqan home" className="flex items-center gap-3">
             <Image
               src={logo}
               alt="Logo"
@@ -74,7 +74,7 @@ const Navbar: React.FC = () => {
               <div className="text-sky-300 font-bold tracking-wide">ETQAN</div>
               <div className="text-slate-400 text-xs">Geospatial Solutions</div>
             </div>
-          </div>
+          </Link>
 
           {/* Links */}
           <div className="hidden md:flex px-4 items-center gap-8 text-slate-200 text-md font-bold">
