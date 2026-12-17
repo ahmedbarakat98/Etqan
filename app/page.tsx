@@ -5,124 +5,39 @@ import {
   MapControls,
   MapMarker,
   MarkerContent,
-  MarkerLabel,
   MarkerPopup,
 } from "@/components/ui/map";
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import Snowfall from "react-snowfall";
-import DomeGallery from "@/components/DomeGallery";
-import InfiniteGallery from "@/components/ui/3d-gallery-photography";
+import LogoSphere from "@/components/LogoSphere";
+import { PROJECTS } from "@/lib/projects";
+import { accent } from "@/lib/accents";
+import dynamic from "next/dynamic";
 import ServicesSection from "@/components/services-section";
 
+// Loaded on its own so three.js never delays the headline.
+const HeroGlobe = dynamic(() => import("@/components/HeroGlobe"), { ssr: false });
+
 export default function Home() {
-  const places = [
-  {
-    id: 1,
-    name: "Cairo University",
-    label: "Public",
-    category: "Public University",
-    image:
-      "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=300&h=200&fit=crop",
-    lng: 31.2086,
-    lat: 30.0275,
-  },
-  {
-    id: 2,
-    name: "Ain Shams University",
-    label: "Public",
-    category: "Public University",
-    rating: 0,
-    reviews: 0,
-    hours: "Check official site",
-    image:
-      "https://images.unsplash.com/photo-1562774053-701939374585?w=300&h=200&fit=crop",
-    lng: 31.2838,
-    lat: 30.0774,
-  },
-  {
-    id: 3,
-    name: "The American University in Cairo",
-    label: "Private",
-    category: "Private University",
-    rating: 0,
-    reviews: 0,
-    hours: "Check official site",
-    image:
-      "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=300&h=200&fit=crop",
-    lng: 31.4907,
-    lat: 29.9869,
-  },
-  {
-    id: 4,
-    name: "Helwan University",
-    label: "Public",
-    category: "Public University",
-    rating: 0,
-    reviews: 0,
-    hours: "Check official site",
-    image:
-      "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=300&h=200&fit=crop",
-    lng: 31.3144,
-    lat: 29.8652,
-  },
-  {
-    id: 5,
-    name: "German University in Cairo",
-    label: "Private",
-    category: "Private University",
-    rating: 0,
-    reviews: 0,
-    hours: "Check official site",
-    image:
-      "https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?w=300&h=200&fit=crop",
-    lng: 31.5055,
-    lat: 30.0186,
-  },
-  {
-    id: 6,
-    name: "Future University in Egypt",
-    label: "Private",
-    category: "Private University",
-    rating: 0,
-    reviews: 0,
-    hours: "Check official site",
-    image:
-      "https://images.unsplash.com/photo-1564981797816-1043664bf78d?w=300&h=200&fit=crop",
-    lng: 31.4917,
-    lat: 29.9850,
-  },
-];
-  const sampleImages = [
-    { src: "hero-gallery/6.webp", alt: "dash1" },
-    { src: "hero-gallery/2.webp", alt: "dash2" },
-    { src: "hero-gallery/1.webp", alt: "dash11" },
-    { src: "hero-gallery/5.webp", alt: "dash3" },
-    { src: "hero-gallery/9.webp", alt: "dash4" },
-    { src: "hero-gallery/10.webp", alt: "dash5" },
-    { src: "hero-gallery/15.webp", alt: "platform" },
-    { src: "hero-gallery/19.webp", alt: "dash6" },
-  ];
   return (
-    <div className="flex flex-col min-h-screen items-center justify-center font-sans bg-black">
+    <div className="flex flex-col min-h-screen items-center justify-center overflow-x-clip font-sans bg-black">
       {/* hero section */}
 
-      <InfiniteGallery
-        images={sampleImages}
-        speed={1.2}
-        zSpacing={3}
-        visibleCount={12}
-        falloff={{ near: 0.8, far: 14 }}
-        className="h-screen w-full rounded-lg overflow-hidden"
-      />
-      <div className="absolute inset-0 flex items-center justify-center text-center px-3 mix-blend-exclusion text-white">
-        <h1 className="font-serif text-3xl md:text-5xl md:px-15 tracking-tight">
-          <span>
-            Geoinformatics Systems for a Dynamic World Power Your Vision with
-            Etqan
-          </span>
-        </h1>
-      </div>
+      <section className="flex min-h-screen w-full flex-col items-center gap-6 px-6 pb-10 pt-32 md:flex-row md:px-15">
+        <div className="text-center text-white md:w-1/2 md:text-left">
+          <h1 className="font-serif text-4xl tracking-tight text-balance lg:text-6xl">
+            Geoinformatics Systems for a{" "}
+            <span className="text-gradient">Dynamic World</span>
+          </h1>
+          <p className="mt-5 text-xl text-sky-300">
+            Power Your Vision with Etqan
+          </p>
+        </div>
+        <div className="h-[55vh] w-full md:h-[75vh] md:w-1/2">
+          <HeroGlobe />
+        </div>
+      </section>
       {/* <Snowfall
           color="#FFF"
           snowflakeCount={200}
@@ -168,106 +83,91 @@ export default function Home() {
         </div>
       </Reveal>
       {/* what we do */}
-      <Reveal>
-        <div className="  w-full relative flex flex-col items-center m-0 justify-center py-10 px-4 ">
-          <h2 className="text-3xl font-bold text-center mb-4 text-[#1694CC]">
-            What We Do
+      <Reveal className="w-full">
+        <div className="flex w-full flex-col items-center py-10">
+          <h2 className="text-3xl font-bold text-center mb-4 text-white">
+            <span className="text-gradient">What We Do</span>
           </h2>
-          <p className="text-center text-2xl text-amber-50  px-10">
+          <p className="text-center text-2xl text-amber-50 px-10">
             We provide a full spectrum of geospatial solutions:
           </p>
-
-          {/* our partners  */}
-          <div className="md:h-screen w-full">
-            <ServicesSection />
-          </div>
+          <ServicesSection />
         </div>
       </Reveal>
       {/* Our projects */}
-      <Reveal>
-        <div className=" w-full relative flex flex-col items-center m-0 justify-center py-10 ">
-          <h2 className="text-3xl font-bold text-center mb-4 text-[#1694CC]">
-            Projects
+      <Reveal className="w-full">
+        <div className="flex w-full flex-col items-center py-10 px-4">
+          <h2 className="text-3xl font-bold text-center mb-4 text-white">
+            <span className="text-gradient">Projects</span>
           </h2>
-          <p className="text-center text-2xl text-amber-50 mb-5 px-10">
-            Trusted by leading organizations:
+          <p className="text-center text-2xl text-amber-50 mb-8 px-6">
+            Geospatial projects across the region
           </p>
 
-          {/* our proj  */}
-          <div className="h-[500px] w-full">
-            <Map center={[31.235793830917608 , 30.044337142118394]} zoom={8}>
-              {places.map((place) => (
+          <div className="h-[380px] w-full max-w-6xl md:h-[560px]">
+            <Map
+              bounds={[[7, 21], [57, 38]]}
+              fitBoundsOptions={{ padding: { top: 30, bottom: 30, left: 20, right: 60 } }}
+              cooperativeGestures
+            >
+              {PROJECTS.map((project, i) => (
                 <MapMarker
-                  key={place.id}
-                  longitude={place.lng}
-                  latitude={place.lat}
+                  key={project.title}
+                  longitude={project.lng}
+                  latitude={project.lat}
                 >
                   <MarkerContent>
-                    <div className="relative flex items-center justify-center">
-                      <span className="absolute inline-flex h-8 w-8 rounded-full bg-sky-400/20 blur-md" />
-                      <div className="relative size-5 rounded-full border-2 border-white/90 bg-sky-400 shadow-[0_0_20px_rgba(56,189,248,0.55)] cursor-pointer transition-all duration-200 hover:scale-110" />
-                    </div>
-                    <MarkerLabel position="bottom">{place.label}</MarkerLabel>
+                    <div style={accent(i)} className="map-pin" title={project.title} />
                   </MarkerContent>
 
-                  <MarkerPopup className="w-50 p-0 overflow-hidden">
-                    <div className="relative h-32 overflow-hidden rounded-t-xl">
+                  <MarkerPopup className="w-72 overflow-hidden p-0">
+                    <div className="relative h-28">
                       <Image
                         fill
-                        src={place.image}
-                        alt={place.name}
+                        sizes="288px"
+                        src={project.image}
+                        alt={project.title}
                         className="object-cover"
                       />
-                      <div className="absolute inset-0 from-black/70 via-black/15 to-transparent" />
-                    </div>
-
-                    <div className="space-y-3 p-3">
-                      <div>
-                        <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-sky-300/80">
-                          {place.category}
+                      {project.sample && (
+                        <span className="absolute right-2 top-2 rounded-full bg-black/70 px-2 py-0.5 text-[10px] text-slate-300">
+                          Sample project
                         </span>
-                        <h3 className="leading-tight font-semibold text-white">
-                          {place.name}
-                        </h3>
-                      </div>
-
-
+                      )}
+                    </div>
+                    <div style={accent(i)} className="space-y-1.5 p-3.5">
+                      <span className="tint-text text-xs font-semibold uppercase tracking-wider">
+                        {project.category}
+                      </span>
+                      <h3 className="font-semibold leading-tight text-white">
+                        {project.title}
+                      </h3>
+                      <p className="text-xs text-slate-400">
+                        {project.location} · {project.year}
+                      </p>
+                      <p className="text-sm leading-relaxed text-slate-300">
+                        {project.description}
+                      </p>
                     </div>
                   </MarkerPopup>
                 </MapMarker>
               ))}
 
-              <MapControls
-                position="bottom-right"
-                showZoom
-                showLocate
-                showFullscreen
-              />
+              <MapControls position="bottom-right" showZoom showFullscreen />
             </Map>
           </div>
         </div>
       </Reveal>
-      {/* testimonials */}
-      <Reveal>
-        <div className="  w-full relative flex flex-col items-center m-0 justify-center py-10 px-4 ">
-          <h2 className="text-3xl font-bold text-center mb-4 text-[#1694CC]">
-            Clients and Partners
+      {/* clients and partners */}
+      <Reveal className="w-full">
+        <div className="flex w-full flex-col items-center py-10 px-4">
+          <h2 className="text-3xl font-bold text-center mb-4 text-white">
+            <span className="text-gradient">Clients and Partners</span>
           </h2>
-          <p className="text-center text-2xl text-amber-50  px-10">
+          <p className="text-center text-2xl text-amber-50 px-10">
             Trusted by leading organizations:
           </p>
-
-          {/* our partners  */}
-          <div style={{ width: "95vw", height: "100vh" }}>
-            <DomeGallery
-              fit={0.9}
-              minRadius={600}
-              maxVerticalRotationDeg={12}
-              segments={34}
-              dragDampening={1.2}
-              grayscale
-            />
-          </div>
+          <LogoSphere />
         </div>
       </Reveal>
     </div>

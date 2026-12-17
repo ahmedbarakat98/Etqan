@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import { accent } from "@/lib/accents";
 import {
   Map,
   BarChart3,
@@ -94,16 +95,18 @@ const whyEtqan: string[] = [
 
 export default function Page() {
   return (
-    <main className="bg-[#0b0f19] pt-5 md:pt-10 text-white">
+    <main className="page-backdrop bg-[#0b0f19] pt-5 md:pt-10 text-white">
       <section className="px-6 py-24 md:px-20">
         <div className="mx-auto max-w-7xl space-y-24">
+          <Reveal>
           <section className="mx-auto max-w-4xl text-center">
-            <span className="mb-5 inline-flex rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm text-blue-300">
+            <span className="badge-shine mb-5 inline-flex rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm text-blue-300">
               Our Services
             </span>
 
             <h1 className="text-4xl font-bold leading-tight md:text-6xl">
-              Integrated Geospatial, Engineering & Digital Solutions
+              Integrated Geospatial, Engineering &{" "}
+              <span className="text-gradient">Digital Solutions</span>
             </h1>
 
             <p className="mt-6 text-lg leading-relaxed text-gray-400">
@@ -119,13 +122,15 @@ export default function Page() {
               solutions.
             </p>
           </section>
+          </Reveal>
 
           <section className="grid gap-8 lg:grid-cols-2">
-            {services.map((service) => (
-              <ServiceCard key={service.title} {...service} />
+            {services.map((service, i) => (
+              <ServiceCard key={service.title} index={i} {...service} />
             ))}
           </section>
 
+          <Reveal>
           <section className="rounded-3xl border border-white/10 bg-white/3 p-8 md:p-10">
             <div className="mb-10 max-w-3xl">
               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/10">
@@ -144,18 +149,21 @@ export default function Page() {
 
             <div className="grid gap-4 md:grid-cols-6">
               {approach.map((step, index) => (
+                <Reveal key={step} delay={index * 90} className="h-full">
                 <div
-                  key={step}
-                  className="rounded-2xl border border-white/10 bg-white/3 p-5 text-center"
+                  style={accent(index)}
+                  className="tint-card h-full rounded-2xl border p-5 text-center"
                 >
-                  <span className="text-sm text-blue-400">
+                  <span className="tint-text text-sm font-semibold">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="mt-2 font-semibold">{step}</h3>
                 </div>
+                </Reveal>
               ))}
             </div>
           </section>
+          </Reveal>
 
           <section className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
             <div>
@@ -174,25 +182,28 @@ export default function Page() {
             </div>
 
             <div className="grid gap-4">
-              {whyEtqan.map((item) => (
+              {whyEtqan.map((item, i) => (
+                <Reveal key={item} delay={i * 90}>
                 <div
-                  key={item}
-                  className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/3 p-5"
+                  style={accent(i)}
+                  className="tint-card flex items-start gap-3 rounded-2xl border p-5"
                 >
-                  <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-blue-400" />
+                  <CheckCircle2 className="tint-text mt-1 h-5 w-5 shrink-0" />
                   <p className="text-gray-300">{item}</p>
                 </div>
+                </Reveal>
               ))}
             </div>
           </section>
 
+          <Reveal>
           <section className="rounded-3xl border border-blue-500/20 bg-gradient-to-br from-blue-500/10 to-purple-500/10 p-8 text-center md:p-12">
             <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/10">
               <Mail className="h-7 w-7 text-blue-400" />
             </div>
 
             <h2 className="text-3xl font-semibold md:text-4xl">
-              Let’s Build Something Impactful
+              Let’s Build Something <span className="text-gradient">Impactful</span>
             </h2>
 
             <p className="mx-auto mt-4 max-w-2xl text-gray-400">
@@ -202,23 +213,24 @@ export default function Page() {
 
             <a
               href="/contact"
-              className="mt-8 inline-flex rounded-full bg-blue-500 px-7 py-3 font-medium text-white transition hover:bg-blue-600"
+              className="mt-8 inline-flex rounded-full bg-gradient-to-r from-sky-500 via-teal-400 to-violet-500 px-7 py-3 font-medium text-white shadow-lg shadow-sky-500/25 transition hover:-translate-y-0.5 hover:shadow-sky-400/40"
             >
               Contact Etqan
             </a>
           </section>
+          </Reveal>
         </div>
       </section>
     </main>
   );
 }
 
-function ServiceCard({ icon: Icon, title, desc, items }: Service) {
+function ServiceCard({ icon: Icon, title, desc, items, index }: Service & { index: number }) {
   return (
-    <Reveal>
-    <article className="rounded-3xl border border-white/10 bg-white/3 p-7 transition hover:-translate-y-1 hover:bg-white/[0.06]">
-      <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-500/10">
-        <Icon className="h-7 w-7 text-blue-400" />
+    <Reveal delay={(index % 2) * 120} className="h-full">
+    <article style={accent(index)} className="tint-card h-full rounded-3xl border p-7">
+      <div className="tint-icon mb-6 flex h-14 w-14 items-center justify-center rounded-2xl">
+        <Icon className="h-7 w-7" />
       </div>
 
       <h2 className="mb-4 text-2xl font-semibold">{title}</h2>
@@ -228,7 +240,7 @@ function ServiceCard({ icon: Icon, title, desc, items }: Service) {
       <div className="space-y-3">
         {items.map((item) => (
           <div key={item} className="flex items-start gap-3">
-            <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-blue-400" />
+            <CheckCircle2 className="tint-text mt-1 h-4 w-4 shrink-0" />
             <p className="text-sm leading-relaxed text-gray-300">{item}</p>
           </div>
         ))}

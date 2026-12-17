@@ -12,6 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
+import { accent } from "@/lib/accents";
 
 type CardItem = {
   icon: LucideIcon;
@@ -62,17 +63,18 @@ const commitments: string[] = [
 
 export default function AboutPage() {
   return (
-    <main className="bg-[#0b0f19] text-white">
-      <Reveal>
+    <main className="page-backdrop bg-[#0b0f19] text-white">
       <section className="px-6 py-35 md:px-20">
         <div className="mx-auto max-w-7xl space-y-24">
+          <Reveal>
           <section className="mx-auto max-w-4xl text-center">
-            <span className="mb-4 inline-block rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm text-blue-300">
+            <span className="mb-4 badge-shine inline-block rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm text-blue-300">
               About Etqan
             </span>
 
             <h2 className="mb-6 text-3xl font-bold md:text-5xl">
-              End-to-End Geospatial Digital Transformation
+              End-to-End Geospatial{" "}
+              <span className="text-gradient">Digital Transformation</span>
             </h2>
 
             <p className="text-lg leading-relaxed text-gray-400">
@@ -81,7 +83,9 @@ export default function AboutPage() {
               end-to-end geospatial digital transformation.
             </p>
           </section>
+          </Reveal>
 
+          <Reveal>
           <section className="grid items-center gap-10 md:grid-cols-2">
             <div className="space-y-5 leading-relaxed text-gray-300">
               <p>
@@ -102,18 +106,20 @@ export default function AboutPage() {
 
             <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-blue-500/10 to-purple-500/10 p-8">
               <div className="space-y-5">
-                {highlights.map((item) => (
-                  <div key={item} className="flex items-center gap-3">
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-blue-400" />
+                {highlights.map((item, i) => (
+                  <div key={item} style={accent(i)} className="flex items-center gap-3">
+                    <CheckCircle2 className="tint-text h-5 w-5 shrink-0" />
                     <span className="text-lg text-gray-100">{item}</span>
                   </div>
                 ))}
               </div>
             </div>
           </section>
+          </Reveal>
 
+          <Reveal>
           <section className="mx-auto max-w-4xl text-center">
-            <h2 className="mb-6 text-3xl font-semibold">What We Deliver</h2>
+            <h2 className="mb-6 text-3xl font-semibold">What We <span className="text-gradient">Deliver</span></h2>
 
             <p className="leading-relaxed text-gray-400">
               From urban planning and infrastructure development to advanced
@@ -122,48 +128,56 @@ export default function AboutPage() {
               systems that empower smarter decisions.
             </p>
           </section>
+          </Reveal>
 
+          <Reveal>
           <section className="grid gap-8 md:grid-cols-2">
             <InfoCard
+              index={0}
               icon={Eye}
               title="Vision"
               desc="To become a global leader in geospatial innovation, shaping the future of smart cities, digital transformation, and spatial intelligence across industries."
             />
 
             <InfoCard
+              index={4}
               icon={Target}
               title="Mission"
               desc="To deliver integrated geospatial systems, services, and solutions that empower organizations to make smarter decisions, enhance operational efficiency, and achieve sustainable growth."
             />
           </section>
+          </Reveal>
 
+          <Reveal>
           <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:p-10">
             <h2 className="mb-8 text-3xl font-semibold">Our Commitment</h2>
 
             <div className="grid gap-4 md:grid-cols-2">
-              {commitments.map((item) => (
-                <div key={item} className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-blue-400" />
+              {commitments.map((item, i) => (
+                <div key={item} style={accent(i)} className="flex items-start gap-3">
+                  <CheckCircle2 className="tint-text mt-1 h-5 w-5 shrink-0" />
                   <p className="text-gray-300">{item}</p>
                 </div>
               ))}
             </div>
           </section>
+          </Reveal>
 
           <section>
-            <div className="mb-12 text-center">
+            <Reveal className="mb-12 text-center">
               <h2 className="text-3xl font-semibold md:text-4xl">
-                Core Values
+                Core <span className="text-gradient">Values</span>
               </h2>
               <p className="mt-4 text-gray-400">
                 The principles that guide our work, partnerships, and impact.
               </p>
-            </div>
+            </Reveal>
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {values.map((item) => (
+              {values.map((item, i) => (
                 <ValueCard
                   key={item.title}
+                  index={i}
                   icon={item.icon}
                   title={item.title}
                   desc={item.desc}
@@ -173,17 +187,16 @@ export default function AboutPage() {
           </section>
         </div>
       </section>
-      </Reveal>
     </main>
   );
 }
 
-function InfoCard({ icon: Icon, title, desc }: CardItem) {
+function InfoCard({ icon: Icon, title, desc, index }: CardItem & { index: number }) {
   return (
-    <Reveal>
-    <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-8 transition hover:bg-white/[0.07]">
-      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/10">
-        <Icon className="h-6 w-6 text-blue-400" />
+    <Reveal delay={index * 30}>
+    <div style={accent(index)} className="tint-card rounded-3xl border p-8">
+      <div className="tint-icon mb-5 flex h-12 w-12 items-center justify-center rounded-2xl">
+        <Icon className="h-6 w-6" />
       </div>
 
       <h3 className="mb-3 text-2xl font-semibold">{title}</h3>
@@ -193,15 +206,17 @@ function InfoCard({ icon: Icon, title, desc }: CardItem) {
   );
 }
 
-function ValueCard({ icon: Icon, title, desc }: CardItem) {
+function ValueCard({ icon: Icon, title, desc, index }: CardItem & { index: number }) {
   return (
-    <div className="group rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition hover:-translate-y-1 hover:bg-white/[0.08]">
-      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/10 transition group-hover:scale-110">
-        <Icon className="h-6 w-6 text-blue-400" />
+    <Reveal delay={index * 90} className="h-full">
+    <div style={accent(index)} className="tint-card h-full rounded-3xl border p-6">
+      <div className="tint-icon mb-5 flex h-12 w-12 items-center justify-center rounded-2xl">
+        <Icon className="h-6 w-6" />
       </div>
 
       <h3 className="mb-3 text-xl font-semibold">{title}</h3>
       <p className="leading-relaxed text-gray-400">{desc}</p>
     </div>
+    </Reveal>
   );
 }

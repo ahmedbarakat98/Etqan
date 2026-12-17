@@ -369,11 +369,11 @@ function MarkerPopup({
       offset: 16,
       ...popupOptionsRef.current,
       closeButton: false,
+      className: "map-popup-dark",
     })
       .setMaxWidth("none")
       .setDOMContent(container);
 
-    popup.addClassName("map-popup-dark");
 
     popupRef.current = popup;
     markerRef.current.setPopup(popup);
@@ -464,11 +464,11 @@ function MarkerTooltip({
       ...popupOptionsRef.current,
       closeOnClick: true,
       closeButton: false,
+      className: "map-tooltip-dark",
     })
       .setMaxWidth("none")
       .setDOMContent(container);
 
-    popup.addClassName("map-tooltip-dark");
     popupRef.current = popup;
 
     const markerElement = markerElementRef.current;
@@ -795,13 +795,13 @@ function MapPopup({
       offset: 16,
       ...popupOptionsRef.current,
       closeButton: false,
+      className: "map-popup-dark",
     })
       .setMaxWidth("none")
       .setDOMContent(container)
       .setLngLat([longitude, latitude])
       .addTo(map);
 
-    popup.addClassName("map-popup-dark");
 
     const handleCloseEvent = () => onCloseRef.current?.();
 

@@ -1,4 +1,5 @@
 import Reveal from "@/components/Reveal";
+import { accent } from "@/lib/accents";
 import {
   Satellite,
   ShieldCheck,
@@ -17,6 +18,7 @@ const solutions = [
   {
     icon: Satellite,
     color: "from-blue-500/20 to-cyan-500/10",
+    accentIndex: 0,
     tag: "Government / National-Level Systems",
     title: "Geospatial Command & Decision Platforms",
     featured: "Secure Geospatial Enterprise Platform (PoC)",
@@ -41,6 +43,7 @@ const solutions = [
   {
     icon: MapPin,
     color: "from-emerald-500/20 to-green-500/10",
+    accentIndex: 1,
     tag: "Commercial / Retail / Logistics",
     title: "Intelligent Branch & Delivery Systems",
     featured: "Bazooka Intelligent Branch Locator & Routing System",
@@ -65,6 +68,7 @@ const solutions = [
   {
     icon: Sprout,
     color: "from-yellow-500/20 to-lime-500/10",
+    accentIndex: 3,
     tag: "Agriculture / Environment",
     title: "Smart Agriculture & Environmental Monitoring Systems",
     featured: "Red Palm Weevil Monitoring System",
@@ -88,6 +92,7 @@ const solutions = [
   {
     icon: Bot,
     color: "from-purple-500/20 to-fuchsia-500/10",
+    accentIndex: 5,
     tag: "AI / ERP / Enterprise",
     title: "AI & Enterprise Digital Systems",
     featured: "Enterprise Intelligence Platforms",
@@ -131,18 +136,19 @@ const values = [
 
 export default function ProductsPage() {
   return (
-    <main className="bg-[#0b0f19] text-white pt-5 md:pt-10">
+    <main className="page-backdrop bg-[#0b0f19] text-white pt-5 md:pt-10">
       <section className="px-6 py-24 md:px-20">
         <div className="mx-auto max-w-7xl space-y-24">
           {/* HERO */}
           <Reveal>
           <div className="mx-auto max-w-4xl text-center">
-            <span className="mb-5 inline-flex rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm text-blue-300">
+            <span className="badge-shine mb-5 inline-flex rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm text-blue-300">
               Products & Innovative Solutions
             </span>
 
             <h1 className="text-4xl font-bold leading-tight md:text-6xl">
-              Etqan Geospatial Intelligence Platforms
+              Etqan Geospatial{" "}
+              <span className="text-gradient">Intelligence Platforms</span>
             </h1>
 
             <p className="mt-6 text-lg leading-relaxed text-gray-400">
@@ -160,13 +166,13 @@ export default function ProductsPage() {
           </Reveal>
 
           {/* SOLUTIONS */}
-          <Reveal>
           <section className="space-y-8">
             {solutions.map((item, index) => (
-              <SolutionCard key={item.title} item={item} index={index} />
+              <Reveal key={item.title}>
+              <SolutionCard item={item} index={index} />
+              </Reveal>
             ))}
           </section>
-          </Reveal>
 
           {/* HOW WE DELIVER */}
           <Reveal>
@@ -187,15 +193,17 @@ export default function ProductsPage() {
 
             <div className="grid gap-4 md:grid-cols-3">
               {deliverySteps.map((step, i) => (
+                <Reveal key={step} delay={i * 90} className="h-full">
                 <div
-                  key={step}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-5"
+                  style={accent(i)}
+                  className="tint-card h-full rounded-2xl border p-5"
                 >
-                  <span className="text-sm text-blue-400">
+                  <span className="tint-text text-sm font-semibold">
                     Step {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="mt-2 font-semibold">{step}</h3>
                 </div>
+                </Reveal>
               ))}
             </div>
           </section>
@@ -220,9 +228,9 @@ export default function ProductsPage() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {values.map((value) => (
-                <div key={value} className="flex items-center gap-3">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-blue-400" />
+              {values.map((value, i) => (
+                <div key={value} style={accent(i)} className="flex items-center gap-3">
+                  <CheckCircle2 className="tint-text h-5 w-5 shrink-0" />
                   <span className="text-gray-200">{value}</span>
                 </div>
               ))}
@@ -240,14 +248,14 @@ function SolutionCard({ item, index }: { item: any; index: number }) {
   const FeaturedIcon = item.featuredIcon;
 
   return (
-    <article className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
+    <article style={accent(item.accentIndex)} className="tint-card overflow-hidden rounded-3xl border">
       <div className="grid gap-0 lg:grid-cols-[0.9fr_1.1fr]">
         <div className={`bg-gradient-to-br ${item.color} p-8 md:p-10`}>
-          <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10">
-            <Icon className="h-7 w-7 text-white" />
+          <div className="tint-icon mb-6 flex h-14 w-14 items-center justify-center rounded-2xl">
+            <Icon className="h-7 w-7" />
           </div>
 
-          <span className="text-sm text-gray-300">
+          <span className="tint-text text-sm font-medium">
             {String(index + 1).padStart(2, "0")} / {item.tag}
           </span>
 
@@ -259,7 +267,7 @@ function SolutionCard({ item, index }: { item: any; index: number }) {
 
           <div className="mt-8 rounded-2xl border border-white/10 bg-black/20 p-5">
             <div className="mb-3 flex items-center gap-3">
-              <FeaturedIcon className="h-5 w-5 text-blue-300" />
+              <FeaturedIcon className="tint-text h-5 w-5" />
               <h3 className="font-semibold">Featured Solution</h3>
             </div>
             <p className="text-gray-300">{item.featured}</p>
@@ -272,7 +280,7 @@ function SolutionCard({ item, index }: { item: any; index: number }) {
             <div className="grid gap-3 sm:grid-cols-2">
               {item.capabilities.map((capability: string) => (
                 <div key={capability} className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
+                  <CheckCircle2 className="tint-text mt-0.5 h-4 w-4 shrink-0" />
                   <p className="text-sm leading-relaxed text-gray-400">
                     {capability}
                   </p>
@@ -295,8 +303,8 @@ function SolutionCard({ item, index }: { item: any; index: number }) {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-blue-500/20 bg-blue-500/10 p-5">
-            <p className="text-sm text-blue-300">Focus</p>
+          <div className="tint-icon rounded-2xl p-5">
+            <p className="text-sm">Focus</p>
             <p className="mt-2 font-medium text-white">{item.focus}</p>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import React from "react";
 import { FocusRail, type FocusRailItem } from "@/components/ui/focus-rail";
 import Reveal from "@/components/Reveal";
+import { accent } from "@/lib/accents";
 
 const ITEMS: FocusRailItem[] = [
   {
@@ -211,45 +212,45 @@ const COURSE_DETAILS = [
 
 export default function Page() {
   return (
-    <div className="w-full h-fit">
-      <section className="flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden bg-neutral-950 px-4 py-20 pt-10 md:pt-30">
-        <div className="mb-12 max-w-3xl text-center">
-          <h1 className="mb-3 text-4xl font-bold text-white">
-            Training Programs
+    <div className="page-backdrop w-full h-fit">
+      <section className="flex min-h-screen w-full flex-col items-center justify-center overflow-x-hidden px-4 py-20 pt-10 md:pt-30">
+        <Reveal className="mb-12 max-w-3xl text-center">
+          <h1 className="mb-3 text-4xl font-bold text-white md:text-5xl">
+            Training <span className="text-gradient">Programs</span>
           </h1>
           <p className="text-neutral-400">
             Build your future in geospatial and engineering intelligence with
             Etqan Academy.
           </p>
-        </div>
+        </Reveal>
 
         <FocusRail items={ITEMS} autoPlay loop interval={2500} />
 
         {/* Course Details */}
         <div className="mt-5 w-full max-w-7xl">
-          <div className="mb-10 text-center">
+          <Reveal className="mb-10 text-center">
             <p className="mb-3 text-sm font-medium uppercase tracking-[0.3em] text-cyan-400">
               Program Details
             </p>
             <h2 className="text-3xl font-bold text-white md:text-4xl">
-              Explore Each Learning Track
+              Explore Each <span className="text-gradient">Learning Track</span>
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-neutral-400">
               Each track is designed to combine technical knowledge, practical
               tools, and real project outputs.
             </p>
-          </div>
+          </Reveal>
 
-           <Reveal>
           <div className="grid gap-6 md:grid-cols-2">
-            {COURSE_DETAILS.map((course) => (
+            {COURSE_DETAILS.map((course, i) => (
+              <Reveal key={course.id} delay={(i % 2) * 120} className="h-full">
               <article
-                key={course.id}
                 id={course.id}
-                className="scroll-mt-28 rounded-3xl border border-white/10 bg-white/[0.03] p-6 shadow-2xl shadow-black/20 backdrop-blur transition hover:border-cyan-400/40 hover:bg-white/[0.05]"
+                style={accent(i)}
+                className="tint-card h-full scroll-mt-28 rounded-3xl border p-6 shadow-2xl shadow-black/20"
               >
                 <div className="mb-5 flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-2xl">
+                  <div className="tint-icon flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-2xl">
                     {course.icon}
                   </div>
 
@@ -265,13 +266,13 @@ export default function Page() {
 
                 {course.includes && (
                   <div className="mt-6">
-                    <h4 className="mb-3 text-sm font-semibold uppercase tracking-wide text-cyan-400">
+                    <h4 className="tint-text mb-3 text-sm font-semibold uppercase tracking-wide">
                       Includes
                     </h4>
                     <ul className="space-y-2 text-sm text-neutral-300">
                       {course.includes.map((item) => (
                         <li key={item} className="flex gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                          <span className="tint-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -281,13 +282,13 @@ export default function Page() {
 
                 {course.examples && (
                   <div className="mt-6">
-                    <h4 className="mb-3 text-sm font-semibold uppercase tracking-wide text-cyan-400">
+                    <h4 className="tint-text mb-3 text-sm font-semibold uppercase tracking-wide">
                       Project Examples
                     </h4>
                     <ul className="space-y-2 text-sm text-neutral-300">
                       {course.examples.map((item) => (
                         <li key={item} className="flex gap-2">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
+                          <span className="tint-dot mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -296,7 +297,7 @@ export default function Page() {
                 )}
 
                 <div className="mt-6">
-                  <h4 className="mb-3 text-sm font-semibold uppercase tracking-wide text-cyan-400">
+                  <h4 className="tint-text mb-3 text-sm font-semibold uppercase tracking-wide">
                     Outcomes
                   </h4>
                   <div className="flex flex-wrap gap-2">
@@ -311,9 +312,9 @@ export default function Page() {
                   </div>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
-          </Reveal>
         </div>
       </section>
     </div>

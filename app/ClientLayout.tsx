@@ -1,47 +1,33 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Image from "next/image";
-import logo from "../public/colors.1abbc0a68ca086c45298.png";
+import logo from "../public/icon.png";
 
 export default function ClientLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 1800);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (isLoading) {
-    return (
-      <div className="flex h-screen w-screen items-center justify-center bg-slate-950">
-        <div className="relative flex flex-col items-center gap-4">
-          <div className="pointer-events-none absolute -inset-16 rounded-full bg-gradient-to-tr from-sky-400/20 via-cyan-500/25 to-blue-500/20 blur-3xl animate-pulse" />
-
-          <div className="relative flex items-center justify-center">
-            <div className="absolute h-40 w-40 rounded-full border border-sky-400/40 animate-ping" />
-
-            {/* اللوجو نفسه */}
-            <Image
-              src={logo}
-              alt="Logo"
-              width={140}
-              height={140}
-              priority
-              className="relative drop-shadow-[0_0_25px_rgba(56,189,248,0.6)]"
-            />
-          </div>
+  return (
+    <>
+      {/* Pure CSS overlay: the page renders and loads underneath it. */}
+      <div className="loader" aria-hidden="true">
+        <div className="loader-globe">
+          <svg viewBox="-100 -100 200 200" className="loader-grid">
+            <circle r="98" pathLength="1" />
+            <ellipse rx="70" ry="98" pathLength="1" />
+            <ellipse rx="35" ry="98" pathLength="1" />
+            <path d="M0 -98V98" pathLength="1" />
+            <path d="M-98 0H98" pathLength="1" />
+            <path d="M-85 -49H85" pathLength="1" />
+            <path d="M-85 49H85" pathLength="1" />
+            <g transform="rotate(-25)">
+              <ellipse className="loader-orbit" rx="135" ry="38" />
+              <circle className="loader-satellite" r="4" />
+            </g>
+          </svg>
+          <Image src={logo} alt="" width={110} height={110} priority className="loader-logo" />
         </div>
       </div>
-    );
-  }
-
-  return <>{children}</>;
+      {children}
+    </>
+  );
 }
