@@ -254,7 +254,8 @@
   font-weight: bold;
 }
 
-/* Loading screen: the map grid draws itself, then zooms open onto the page. */
+/* Loading screen: the map grid draws itself, then zooms open onto the page.
+   LoaderGate adds .is-done once the page is ready; the 6s animation is the cap (and the no-JS fallback). */
 .loader {
   position: fixed;
   inset: 0;
@@ -262,7 +263,13 @@
   display: grid;
   place-items: center;
   background: #020617;
-  animation: loader-exit 0.5s ease-in 1.5s forwards;
+  animation: loader-exit 0.5s ease-in 6s forwards;
+}
+.loader.is-done {
+  animation: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease-in, visibility 0s 0.5s;
 }
 .loader-globe {
   position: relative;
@@ -270,7 +277,12 @@
   place-items: center;
   width: 240px;
   height: 240px;
-  animation: loader-zoom 0.5s ease-in 1.5s forwards;
+  animation: loader-zoom 0.5s ease-in 6s forwards;
+}
+.loader.is-done .loader-globe {
+  animation: none;
+  transform: scale(3);
+  transition: transform 0.5s ease-in;
 }
 .loader-grid {
   position: absolute;
@@ -335,7 +347,10 @@
 @media (prefers-reduced-motion: reduce) {
   .loader {
     animation-duration: 0.2s;
-    animation-delay: 0.6s;
+  }
+  .loader.is-done {
+    transition-duration: 0.2s, 0s;
+    transition-delay: 0s, 0.2s;
   }
   .loader-globe,
   .loader-globe * {
@@ -529,6 +544,45 @@
 }
 @keyframes pin-pulse {
   to { transform: scale(3); opacity: 0; }
+}
+
+/* Home story: chapters fade up as they reach the pinned 3D scene. */
+.story-chapter {
+  display: flex;
+  min-height: 100svh;
+  align-items: flex-end;
+  padding: 6rem 1.25rem 3rem;
+}
+.story-card {
+  max-width: 34rem;
+  border-radius: 1.25rem;
+  background: rgb(0 0 0 / 0.7);
+  padding: 1.5rem;
+  backdrop-filter: blur(8px);
+  opacity: 0.15;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.story-chapter.is-active .story-card {
+  opacity: 1;
+  transform: none;
+}
+@media (min-width: 768px) {
+  .story-chapter {
+    align-items: center;
+    padding: 6rem 2rem 6rem 3.75rem;
+  }
+  .story-card {
+    background: none;
+    backdrop-filter: none;
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-card {
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Mobile menu: drops open inside the navbar card. Unlayered CSS beats md:hidden, so only show it on small screens. */
