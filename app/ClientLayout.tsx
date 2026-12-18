@@ -1,5 +1,6 @@
 import Image from "next/image";
 import logo from "../public/icon.png";
+import LoaderGate from "@/components/LoaderGate";
 
 export default function ClientLayout({
   children,
@@ -8,7 +9,7 @@ export default function ClientLayout({
 }) {
   return (
     <>
-      {/* Pure CSS overlay: the page renders and loads underneath it. */}
+      {/* The page renders and loads underneath; LoaderGate lifts the overlay when it is ready. */}
       <div className="loader" aria-hidden="true">
         <div className="loader-globe">
           <svg viewBox="-100 -100 200 200" className="loader-grid">
@@ -27,6 +28,7 @@ export default function ClientLayout({
           <Image src={logo} alt="" width={110} height={110} priority className="loader-logo" />
         </div>
       </div>
+      <LoaderGate />
       {children}
     </>
   );

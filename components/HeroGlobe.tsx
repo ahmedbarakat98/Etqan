@@ -44,9 +44,29 @@ const placeOnSurface = (object: Object3D, lat: number, lng: number, radius: numb
   object.lookAt(toVector(lat, lng, 2));
 };
 
-export default function HeroGlobe() {
+// Camera and arcs per story chapter: 0 whole world, 1 close on Egypt, 2 down to the ground, 3 the region.
+const SHOTS = [
+  { zoom: 1, arcs: 0, shown: 0 },
+  { zoom: 0.62, arcs: 0, shown: 1 },
+  { zoom: 0.36, arcs: 0, shown: 1 },
+  { zoom: 0.85, arcs: 1, shown: CLIENT_COUNTRIES.length },
+];
+const FACE_CLIENTS = (-32 * Math.PI) / 180; // heading that turns the client countries to the viewer
+
+// Tells the loading screen the scene has drawn (or cannot draw), so it can lift.
+const markSceneReady = () => {
+  document.documentElement.dataset.sceneReady = "1";
+  window.dispatchEvent(new Event("scene-ready"));
+};
+
+export default function HeroGlobe({ chapter = 0 }: { chapter?: number }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const labelRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const chapterRef = useRef(chapter);
+
+  useEffect(() => {
+    chapterRef.current = chapter;
+  }, [chapter]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -56,6 +76,7 @@ export default function HeroGlobe() {
     try {
       renderer = new WebGLRenderer({ alpha: true, antialias: true });
     } catch {
+      markSceneReady();
       return; // No WebGL: the headline stands on its own.
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
@@ -101,16 +122,16 @@ export default function HeroGlobe() {
       return marker;
     });
     const [home, ...others] = markers.map((marker) => marker.position);
-    others.forEach((end) => {
+    const arcs = others.map((end) => {
       const peak = home
         .clone()
         .add(end)
         .normalize()
         .multiplyScalar(1 + home.distanceTo(end) * 0.45);
       const curve = new QuadraticBezierCurve3(home, peak, end);
-      globe.add(
-        new Line(new BufferGeometry().setFromPoints(curve.getPoints(32)), arcMaterial),
-      );
+      const arc = new Line(new BufferGeometry().setFromPoints(curve.getPoints(32)), arcMaterial);
+      globe.add(arc);
+      return arc;
     });
 
     const point = new Vector3();
@@ -125,27 +146,41 @@ export default function HeroGlobe() {
         point.project(camera);
         const x = ((point.x + 1) / 2) * container.clientWidth;
         const y = ((1 - point.y) / 2) * container.clientHeight;
-        label.style.opacity = facing ? "1" : "0";
+        label.style.opacity = facing && marker.visible ? "1" : "0";
         label.style.transform = `translate(${x}px, ${y}px) ${CLIENT_COUNTRIES[i].label}`;
       });
     };
 
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let heading = (-32 * Math.PI) / 180; // client countries face the viewer
-    let elapsed = 0;
+    let heading = FACE_CLIENTS + 1.2;
+    let zoom = 1;
+    let arcProgress = 0;
+    let baseDistance = 3.7;
     let lastTime = 0;
     let dragX: number | null = null;
 
-    const draw = () => {
-      // Sway instead of spinning, so the client countries stay in view.
-      globe.rotation.y = heading + Math.sin(elapsed * 0.3) * 0.25;
+    // Eases every value toward the current chapter's shot; step 1 jumps straight there.
+    const update = (step: number, seconds: number) => {
+      const shot = SHOTS[chapterRef.current] ?? SHOTS[0];
+      if (chapterRef.current === 0) {
+        if (dragX === null && !reducedMotion) heading += seconds * 0.15; // the world turns
+      } else if (dragX === null) {
+        const offset = FACE_CLIENTS - heading;
+        heading += Math.atan2(Math.sin(offset), Math.cos(offset)) * step; // shortest way round
+      }
+      zoom += (shot.zoom - zoom) * step;
+      arcProgress += (shot.arcs - arcProgress) * step;
+      globe.rotation.y = heading;
+      camera.position.z = baseDistance * zoom;
+      arcs.forEach((arc) => arc.geometry.setDrawRange(0, Math.round(arcProgress * 33)));
+      markers.forEach((marker, i) => (marker.visible = i < shot.shown));
       render();
     };
     const tick = (time: number) => {
       // Capped so the globe does not jump after the loop was paused.
-      if (dragX === null) elapsed += Math.min((time - lastTime) / 1000, 0.1);
+      const seconds = Math.min((time - lastTime) / 1000, 0.1);
       lastTime = time;
-      draw();
+      update(reducedMotion ? 1 : 1 - Math.exp(-seconds * 2.5), seconds);
     };
 
     const onPointerDown = (event: PointerEvent) => {
@@ -156,7 +191,6 @@ export default function HeroGlobe() {
       if (dragX === null) return;
       heading += (event.clientX - dragX) * 0.005;
       dragX = event.clientX;
-      if (reducedMotion) draw();
     };
     const onPointerEnd = () => {
       dragX = null;
@@ -171,15 +205,16 @@ export default function HeroGlobe() {
       if (!clientWidth || !clientHeight) return;
       renderer.setSize(clientWidth, clientHeight);
       camera.aspect = clientWidth / clientHeight;
-      camera.position.z = 3.7 / Math.min(camera.aspect, 1); // step back so narrow screens fit the globe
+      baseDistance = 3.7 / Math.min(camera.aspect, 1); // step back so narrow screens fit the globe
       camera.updateProjectionMatrix();
-      draw();
+      update(0, 0);
+      markSceneReady();
     });
     resizeObserver.observe(container);
 
-    // Stop drawing once the hero is scrolled away.
+    // Stop drawing once the story is scrolled away.
     const visibilityObserver = new IntersectionObserver(([entry]) => {
-      renderer.setAnimationLoop(entry.isIntersecting && !reducedMotion ? tick : null);
+      renderer.setAnimationLoop(entry.isIntersecting ? tick : null);
     });
     visibilityObserver.observe(container);
 

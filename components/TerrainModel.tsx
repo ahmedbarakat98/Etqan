@@ -51,8 +51,15 @@ const terrainGeometry = (segments: number) => {
   return geometry;
 };
 
-export default function TerrainModel() {
+export default function TerrainModel({ active = true }: { active?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(active);
+  const syncLoopRef = useRef(() => {});
+
+  useEffect(() => {
+    activeRef.current = active;
+    syncLoopRef.current();
+  }, [active]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -158,12 +165,17 @@ export default function TerrainModel() {
     resizeObserver.observe(container);
 
     // Stop drawing while the model is scrolled out of view.
+    let onScreen = false;
+    syncLoopRef.current = () =>
+      renderer.setAnimationLoop(onScreen && activeRef.current && !reducedMotion ? tick : null);
     const visibilityObserver = new IntersectionObserver(([entry]) => {
-      renderer.setAnimationLoop(entry.isIntersecting && !reducedMotion ? tick : null);
+      onScreen = entry.isIntersecting;
+      syncLoopRef.current();
     });
     visibilityObserver.observe(container);
 
     return () => {
+      syncLoopRef.current = () => {};
       visibilityObserver.disconnect();
       resizeObserver.disconnect();
       renderer.setAnimationLoop(null);
